@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>User Management</h1>
+        <p>Manage registered accounts, roles, and active system access</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-dot"></span>
+        <span class="card-title">Add New User</span>
+    </div>
+    <form method="POST" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
+        <input type="hidden" name="action" value="add">
+        <input type="text" name="fullname" class="form-control" placeholder="Full Name" required>
+        <input type="text" name="username" class="form-control" placeholder="Username" required>
+        <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+        <select name="role" class="form-control">
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add User</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-dot"></span>
+        <span class="card-title">System Users Directory</span>
+    </div>
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Date Created</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u[0] }}</td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar-circle">{{ u[1][0]|upper }}</div>
+                            <div>
+                                <div>{{ u[1] }}</div>
+                                <small style="color:#71717a; font-weight:400;">@{{ u[2] }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ u[6] }}</td>
+                    <td>{{ u[3] }}</td>
+                    <td>{{ u[4] }}</td>
+                    <td><span class="status-dot">{{ u[5] }}</span></td>
+                    <td>
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="user_id" value="{{ u[0] }}">
+                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
